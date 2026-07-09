@@ -1,64 +1,143 @@
 import Link from "next/link";
-import { Brain, Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail, MapPin, ArrowRight } from "lucide-react";
+
+const serviceLinks = [
+    { name: "Paid Media & Ads", href: "/services" },
+    { name: "Ad Compliance & Policy", href: "/services" },
+    { name: "SEO", href: "/services" },
+    { name: "Google Business Profile", href: "/services" },
+    { name: "Web Design & Dev", href: "/services" },
+    { name: "Content Creation", href: "/services" },
+];
+
+const companyLinks = [
+    { name: "Health & Medical", href: "/industries" },
+    { name: "Client Work", href: "/portfolio" },
+    { name: "Our Process", href: "/process" },
+    { name: "About Us", href: "/about" },
+    { name: "Resources", href: "/resources" },
+    { name: "Blog", href: "/blog" },
+];
+
+const socials = [
+    { name: "X (Twitter)", href: "#", icon: Twitter },
+    { name: "LinkedIn", href: "https://www.linkedin.com/company/neurstack", icon: Linkedin },
+    { name: "GitHub", href: "https://github.com/kopeckjames", icon: Github },
+];
 
 export function Footer() {
     return (
-        <footer className="bg-background border-t">
-            <div className="container mx-auto px-4 py-12">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <footer className="relative z-10 bg-[#070A38] border-t border-white/10">
+            <div className="container mx-auto px-4">
+                {/* Main columns */}
+                <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-16 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr] lg:gap-x-12">
                     {/* Brand */}
-                    <div className="col-span-1 md:col-span-2">
-                        <Link href="/" className="flex items-center gap-2 mb-4 group">
+                    <div className="col-span-2 lg:col-span-1">
+                        <Link href="/" className="inline-block mb-5">
                             <img
                                 src="/logotrans.png"
-                                alt="Neural Stack Logo"
-                                className="h-[60px] w-auto rounded-sm group-hover:scale-105 transition-transform duration-300"
+                                alt="Neural Stack — compliance-first digital marketing agency"
+                                className="h-12 w-auto"
                             />
                         </Link>
-                        <p className="text-muted-foreground max-w-sm mb-6">
-                            Specialized generalists bridging the gap between advanced AI/ML implementation and
-                            top-tier full-stack web development for businesses in Austin and beyond.
+                        <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mb-6">
+                            Compliance-first digital marketing for regulated health &amp; medical
+                            brands. Paid ads, SEO, GBP, websites &amp; content — built to pass
+                            policy review.
                         </p>
-                        <div className="flex gap-4">
-                            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                                <Twitter className="w-5 h-5" />
-                            </Link>
-                            <Link href="https://www.linkedin.com/company/neurstack" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                                <Linkedin className="w-5 h-5" />
-                            </Link>
-                            <Link href="https://github.com/kopeckjames" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                                <Github className="w-5 h-5" />
-                            </Link>
+                        <div className="flex gap-3">
+                            {socials.map((s) => (
+                                <Link
+                                    key={s.name}
+                                    href={s.href}
+                                    aria-label={`Neural Stack on ${s.name}`}
+                                    {...(s.href.startsWith("http")
+                                        ? { target: "_blank", rel: "noopener noreferrer" }
+                                        : {})}
+                                    className="w-9 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-muted-foreground hover:text-white hover:border-primary/50 hover:bg-primary/20 transition-colors"
+                                >
+                                    <s.icon className="w-4 h-4" />
+                                </Link>
+                            ))}
                         </div>
                     </div>
 
-                    {/* Navigation */}
-                    <div>
-                        <h4 className="font-semibold mb-4">Navigation</h4>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
-                            <li><Link href="/about" className="hover:text-primary">About Us</Link></li>
-                            <li><Link href="/services" className="hover:text-primary">Services</Link></li>
-                            <li><Link href="/portfolio" className="hover:text-primary">Portfolio</Link></li>
-                            <li><Link href="/process" className="hover:text-primary">Our Process</Link></li>
-                            <li><Link href="/blog" className="hover:text-primary">Blog</Link></li>
+                    {/* Services */}
+                    <nav aria-label="Services">
+                        <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/50 mb-5">
+                            Services
+                        </h4>
+                        <ul className="space-y-3">
+                            {serviceLinks.map((l) => (
+                                <li key={l.name}>
+                                    <Link
+                                        href={l.href}
+                                        className="text-sm text-muted-foreground hover:text-white transition-colors"
+                                    >
+                                        {l.name}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
-                    </div>
+                    </nav>
 
-                    {/* Resources */}
-                    <div>
-                        <h4 className="font-semibold mb-4">Resources</h4>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
-                            <li><Link href="/resources" className="hover:text-primary">Case Studies</Link></li>
-                            <li><Link href="/resources" className="hover:text-primary">AI Assessment</Link></li>
-                            <li><Link href="/privacy" className="hover:text-primary">Privacy Policy</Link></li>
-                            <li><Link href="/terms" className="hover:text-primary">Terms of Service</Link></li>
+                    {/* Company */}
+                    <nav aria-label="Company">
+                        <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/50 mb-5">
+                            Company
+                        </h4>
+                        <ul className="space-y-3">
+                            {companyLinks.map((l) => (
+                                <li key={l.name}>
+                                    <Link
+                                        href={l.href}
+                                        className="text-sm text-muted-foreground hover:text-white transition-colors"
+                                    >
+                                        {l.name}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
+                    </nav>
+
+                    {/* Contact + CTA */}
+                    <div className="col-span-2 lg:col-span-1">
+                        <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/50 mb-5">
+                            Get in Touch
+                        </h4>
+                        <ul className="space-y-4 mb-7">
+                            <li>
+                                <a
+                                    href="mailto:James@neurstack.com"
+                                    className="flex items-center gap-3 text-sm text-muted-foreground hover:text-white transition-colors group"
+                                >
+                                    <span className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center shrink-0 group-hover:bg-primary/30 transition-colors">
+                                        <Mail className="w-4 h-4 text-primary" />
+                                    </span>
+                                    James@neurstack.com
+                                </a>
+                            </li>
+                            <li className="flex items-center gap-3 text-sm text-muted-foreground">
+                                <span className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center shrink-0">
+                                    <MapPin className="w-4 h-4 text-primary" />
+                                </span>
+                                Austin, TX — serving clients nationwide
+                            </li>
+                        </ul>
+                        <Link
+                            href="/contact"
+                            className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-secondary text-white text-sm font-semibold hover:bg-secondary/90 transition-colors group"
+                        >
+                            Book a Free Consultation
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                        </Link>
                     </div>
                 </div>
 
-                <div className="mt-12 pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+                {/* Legal bar */}
+                <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-muted-foreground/70">
                     <p>© {new Date().getFullYear()} Neural Stack. All rights reserved.</p>
-                    <p>Based in Austin, TX</p>
+                    <p>Compliance-first marketing for health &amp; medical brands.</p>
                 </div>
             </div>
         </footer>

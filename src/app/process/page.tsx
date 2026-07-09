@@ -1,31 +1,50 @@
+import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
-import { Brain, Search, Layout, Rocket, ShieldCheck } from "lucide-react";
+import { Search, ShieldCheck, PenTool, Rocket, TrendingUp, BarChart3 } from "lucide-react";
+
+export const metadata: Metadata = {
+    title: "Our Process — How We Launch & Scale Compliant Campaigns",
+    description:
+        "A systematic, compliance-first approach to digital marketing: audit, policy review, strategy, build, launch, optimize, and scale — with transparent reporting at every step.",
+    alternates: { canonical: "/process" },
+};
 
 const steps = [
     {
-        title: "Discovery & Consultation",
-        description: "We dive deep into your business goals, technical hurdles, and AI readiness to identify the highest-impact opportunities.",
+        title: "Audit & Discovery",
+        description:
+            "We dig into your goals, offers, funnel, and current marketing. What's working, what's leaking, and where the fastest wins are.",
         icon: Search,
     },
     {
-        title: "Planning & Strategy",
-        description: "Detailed technical architecture and roadmap development. We define the AI models, tech stack, and success metrics.",
-        icon: Brain,
+        title: "Compliance Review",
+        description:
+            "Before a dollar is spent, we pressure-test your offers, claims, and landing pages against platform policy — so nothing gets flagged after launch.",
+        icon: ShieldCheck,
     },
     {
-        title: "Development & Implementation",
-        description: "Iterative building phase where code meets intelligence. We handle everything from neural networks to the final pixel.",
-        icon: Layout,
+        title: "Strategy & Creative",
+        description:
+            "Channel plan, budgets, targeting, and the creative to match — including on-site content shoots when the campaign calls for it.",
+        icon: PenTool,
     },
     {
-        title: "Testing & Launch",
-        description: "Rigorous evaluation and production deployment. We ensure your system is performant, secure, and ready for real users.",
+        title: "Build & Launch",
+        description:
+            "Landing pages, tracking, and campaigns go live across the right platforms — Google, Meta, Reddit, X, and beyond — wired for clean attribution.",
         icon: Rocket,
     },
     {
-        title: "Support & Optimization",
-        description: "The work doesn't end at launch. We provide ongoing monitoring, model updates, and performance tuning.",
-        icon: ShieldCheck,
+        title: "Optimize & Scale",
+        description:
+            "We read the data daily, cut what doesn't convert, and pour budget into what does — scaling spend only as the numbers earn it.",
+        icon: TrendingUp,
+    },
+    {
+        title: "Report & Refine",
+        description:
+            "Clear, no-fluff reporting tied to the metrics that matter: cost per lead, booked appointments, and revenue — not vanity numbers.",
+        icon: BarChart3,
     },
 ];
 
@@ -34,10 +53,12 @@ export default function Process() {
         <div className="container mx-auto px-4 pt-32 pb-24">
             <div className="max-w-4xl mx-auto text-center mb-24">
                 <Badge variant="outline" className="mb-6">Our Methodology</Badge>
-                <h1 className="text-4xl md:text-6xl font-bold mb-8">A Systematic Approach to Innovation.</h1>
+                <h1 className="text-4xl md:text-6xl font-bold mb-8">
+                    Compliance-First, Results-Obsessed.
+                </h1>
                 <p className="text-xl text-muted-foreground leading-relaxed">
-                    We combine the agility of a startup with the rigor of enterprise engineering to deliver
-                    predictable excellence.
+                    A repeatable system that keeps your accounts safe and your pipeline full —
+                    no guesswork, no getting shut down, no wasted spend.
                 </p>
             </div>
 
@@ -62,7 +83,7 @@ export default function Process() {
                                         <span className="text-primary font-bold">Step 0{index + 1}</span>
                                     </div>
                                     <h3 className="text-2xl font-bold mb-4">{step.title}</h3>
-                                    <p className="text-muted-foreground leading-relaxed italic">{step.description}</p>
+                                    <p className="text-muted-foreground leading-relaxed">{step.description}</p>
                                 </div>
                             </div>
                             <div className="hidden md:block flex-1" />

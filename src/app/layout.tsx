@@ -3,6 +3,7 @@ import { Montserrat, Open_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { MatrixBackground } from "@/components/matrix-background";
 import { Analytics } from "@vercel/analytics/next";
 import { Chatbot } from "@/components/chatbot";
 
@@ -17,8 +18,134 @@ const fontBody = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Neural Stack | AI/ML + Full-Stack Web Development",
-  description: "Specialized generalist agency bridging the gap between advanced AI implementation and premium web development in Austin, TX.",
+  metadataBase: new URL("https://neurstack.com"),
+  title: {
+    default: "Neural Stack | Compliance-First Digital Marketing for Health & Medical Brands",
+    template: "%s | Neural Stack",
+  },
+  description:
+    "Neural Stack is a full-service digital marketing agency specializing in regulated health & medical advertising. Websites, SEO, Google Business Profile management, content, and paid campaigns on Google, Meta, Reddit, X & more — built to pass policy review. Austin, TX.",
+  applicationName: "Neural Stack",
+  authors: [{ name: "Neural Stack", url: "https://neurstack.com" }],
+  creator: "Neural Stack",
+  publisher: "Neural Stack",
+  category: "Digital Marketing",
+  keywords: [
+    "medical marketing agency",
+    "med spa marketing agency",
+    "medical weight loss advertising",
+    "GLP-1 ad compliance",
+    "semaglutide advertising",
+    "peptide advertising",
+    "injectables marketing",
+    "healthcare digital marketing",
+    "Google Ads compliance",
+    "Meta health ads",
+    "LegitScript certification",
+    "local SEO",
+    "Google Business Profile management",
+    "Austin marketing agency",
+    "telehealth marketing",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    title: "Neural Stack | Compliance-First Digital Marketing",
+    description:
+      "Paid ads, SEO, GBP, websites & content for regulated health & medical brands — built to pass policy review.",
+    url: "https://neurstack.com",
+    siteName: "Neural Stack",
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: "/brain_still.png",
+        width: 1024,
+        height: 1024,
+        alt: "Neural Stack — compliance-first digital marketing for health & medical brands",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Neural Stack | Compliance-First Digital Marketing",
+    description:
+      "Paid ads, SEO, GBP, websites & content for regulated health & medical brands — built to pass policy review.",
+    images: ["/brain_still.png"],
+  },
+};
+
+// Structured data: Organization + WebSite + ProfessionalService (local business)
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://neurstack.com/#organization",
+      name: "Neural Stack",
+      url: "https://neurstack.com",
+      logo: "https://neurstack.com/logotrans.png",
+      email: "James@neurstack.com",
+      description:
+        "Compliance-first digital marketing agency for regulated health & medical brands — paid ads, SEO, Google Business Profile management, websites, and content.",
+      sameAs: ["https://www.linkedin.com/company/neurstack"],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Austin",
+        addressRegion: "TX",
+        addressCountry: "US",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://neurstack.com/#website",
+      url: "https://neurstack.com",
+      name: "Neural Stack",
+      publisher: { "@id": "https://neurstack.com/#organization" },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://neurstack.com/#service",
+      name: "Neural Stack",
+      image: "https://neurstack.com/brain_still.png",
+      url: "https://neurstack.com",
+      email: "James@neurstack.com",
+      priceRange: "$$",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Austin",
+        addressRegion: "TX",
+        addressCountry: "US",
+      },
+      areaServed: { "@type": "Country", name: "United States" },
+      knowsAbout: [
+        "medical weight loss advertising",
+        "GLP-1 ad compliance",
+        "peptide advertising",
+        "injectables marketing",
+        "med spa marketing",
+        "Google Ads policy",
+        "Meta advertising policy",
+        "LegitScript certification",
+        "local SEO",
+        "Google Business Profile management",
+      ],
+      parentOrganization: { "@id": "https://neurstack.com/#organization" },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -31,23 +158,14 @@ export default function RootLayout({
       <body
         className={`${fontHeading.variable} ${fontBody.variable} font-body antialiased min-h-screen flex flex-col relative`}
       >
-        {/* Video Background Container */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* Matrix rain background — ported from the original neurstack.com */}
         <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
-          <video
-            autoPlay={true}
-            muted={true}
-            loop={true}
-            playsInline={true}
-            preload="auto"
-            className="absolute min-w-full min-h-full object-cover"
-          >
-            <source src="/lpv2.mp4" type="video/mp4" />
-          </video>
-          {/* Persistent Dark Overlay */}
-          <div className="absolute inset-0 bg-[#0A0E45]/85" />
+          <MatrixBackground />
         </div>
-
-        <div className="fixed inset-0 neural-grid opacity-20 pointer-events-none z-0" />
         <Navbar />
         <main className="flex-grow relative z-10">
           {children}

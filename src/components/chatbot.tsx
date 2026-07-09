@@ -11,7 +11,7 @@ import ReactMarkdown from "react-markdown";
 export function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<{ role: "user" | "model"; content: string }[]>([
-        { role: "model", content: "Hey! I'm the Neural Stack AI. Ready to build something world-class? Ask me anything!" }
+        { role: "model", content: "Hey! I'm the Neural Stack AI. Running ads in a regulated space like medical weight loss, peptides, or med spa — or just want more patients? Ask me anything!" }
     ]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);

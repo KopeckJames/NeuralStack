@@ -34,10 +34,11 @@ export default function Contact() {
                     {/* Header & Details */}
                     <div>
                         <Badge variant="outline" className="mb-6">Contact Us</Badge>
-                        <h1 className="text-4xl md:text-6xl font-bold mb-8 italic">Let's Initiate a Connection.</h1>
+                        <h1 className="text-4xl md:text-6xl font-bold mb-8 italic">Let&apos;s Grow Your Practice.</h1>
                         <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
-                            Have a project in mind or just want to explore how AI could transform your business?
-                            Reach out and let's start a conversation.
+                            Ready to run compliant campaigns that actually convert? Whether it&apos;s paid ads,
+                            SEO, your Google Business Profile, a new website, or content — tell us what you need
+                            and we&apos;ll map the fastest path to growth.
                         </p>
 
                         <div className="space-y-8">

@@ -1,0 +1,30 @@
+# Neural Stack
+
+> Neural Stack is a compliance-first digital marketing agency based in Austin, TX, serving clients nationwide. We specialize in marketing for regulated health & medical brands — medical weight loss (GLP-1s), peptides, hormone therapy, injectables, med spas, aesthetics, and telehealth — running paid ad campaigns that pass platform policy review and stay live where most agencies get banned.
+
+## What we do
+
+- **Paid Media & Advertising**: Google Ads, Meta (Facebook/Instagram) Ads, Reddit Ads, X Ads, Apple Search Ads, ChatGPT/AI-native ad placements, and Amazon Ads. Full-funnel campaigns with conversion tracking and attribution.
+- **Ad Compliance & Policy** (signature specialty): Google & Meta health/medical certification, LegitScript review, pharmacy/telehealth policy navigation, compliant claims and landing pages, account appeal & reinstatement. We have successfully run approved medical weight loss, peptide, and injectable campaigns on Google, Meta, and Reddit.
+- **SEO**: technical SEO, local SEO and map-pack rankings, YMYL/medical content strategy, schema markup, and AI-search/answer-engine visibility.
+- **Google Business Profile management**: multi-location optimization, review generation and response, local posts, suspension prevention & reinstatement.
+- **Website Design & Development**: fast, conversion-focused Next.js websites and landing pages with HIPAA-conscious builds and privacy-safe tracking.
+- **Content Creation**: in-person photo & video production, short-form/UGC social content, ad creative, organic social, email & SMS. Packages can include on-site content creation days.
+
+## Who we serve
+
+Medical weight loss clinics, med spas, peptide & hormone therapy providers, injectable/aesthetics practices, telehealth companies, multi-location clinics, and specialty/surgical practices (e.g. orthopedic and upper-extremity care), plus premium local businesses.
+
+## Key pages
+
+- [Services](https://neurstack.com/services): all six service lines in detail
+- [Health & Medical Marketing](https://neurstack.com/industries): our regulated-category specialty
+- [Client Work](https://neurstack.com/portfolio): brands we grow
+- [Our Process](https://neurstack.com/process): compliance-first methodology
+- [Contact](https://neurstack.com/contact): free consultation
+
+## Contact
+
+- Email: James@neurstack.com
+- Location: Austin, Texas, USA (serving clients nationwide)
+- LinkedIn: https://www.linkedin.com/company/neurstack
