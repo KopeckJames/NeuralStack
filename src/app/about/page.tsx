@@ -37,8 +37,16 @@ export default function About() {
                             </p>
                             <p>
                                 The result is a full-funnel team that can build the site, run the campaigns, and
-                                keep you live — with an engineering backbone and AI-assisted tooling that let us
+                                keep you live, with an engineering backbone and AI-assisted tooling that let us
                                 move faster than a traditional shop.
+                            </p>
+                            <p>
+                                Neural Stack is led by <strong className="text-foreground">James Kopeck</strong>, a
+                                paid media strategist who also writes production code. That means the person
+                                planning your campaign can also build the landing page, the tracking, the
+                                dashboard and the app behind it. Before marketing, James spent years in fine wine
+                                territory sales, which is where he learned that long client relationships are
+                                built on doing what you said you would.
                             </p>
                         </div>
                         <div className="relative aspect-video md:aspect-square rounded-3xl overflow-hidden shadow-2xl border-4 border-primary/10">
@@ -97,15 +105,15 @@ export default function About() {
                             {[
                                 {
                                     category: "Paid Ad Platforms",
-                                    items: ["Google Ads", "Meta Ads", "Reddit Ads", "X Ads", "Apple Search Ads", "ChatGPT / AI Ads", "Amazon Ads"],
+                                    items: ["Meta Ads", "Google Ads", "Reddit Ads", "ChatGPT Ads", "Apple Ads"],
                                 },
                                 {
                                     category: "SEO & Local",
-                                    items: ["Google Search Console", "Google Business Profile", "Ahrefs / Semrush", "Local SEO", "Schema / JSON-LD", "GA4"],
+                                    items: ["AI Search (ChatGPT, Gemini)", "Google Search Console", "Google Business Profile", "Local SEO", "Schema / JSON-LD", "GA4"],
                                 },
                                 {
                                     category: "Content & Creative",
-                                    items: ["In-Person Photo & Video", "UGC / Short-Form", "Adobe Suite", "AI-Assisted Content", "Email & SMS", "Social Management"],
+                                    items: ["Blogs & Patient Guides", "AI-Assisted Image & Video", "Ad Creative", "Email & SMS", "Social Management"],
                                 },
                                 {
                                     category: "Compliance",
@@ -113,7 +121,7 @@ export default function About() {
                                 },
                                 {
                                     category: "Web & Engineering",
-                                    items: ["Next.js", "React", "Tailwind CSS", "Vercel", "Node.js", "Conversion Tracking"],
+                                    items: ["Next.js", "React", "Vercel", "iOS (Swift)", "API Integrations", "Custom Dashboards", "AI Agents"],
                                 },
                             ].map((group) => (
                                 <Card key={group.category} className="glass border-primary/10 hover:border-primary/30 transition-all duration-300 overflow-hidden">
@@ -139,7 +147,7 @@ export default function About() {
                     <div className="glass p-8 rounded-2xl border-primary/20 w-fit text-center">
                         <div className="flex flex-col items-center gap-6">
                             <div className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl">
-                                <img src="/me2.png" alt="Founder Portrait" className="object-cover w-full h-full" />
+                                <img src="/me2.png" alt="James Kopeck, founder of Neural Stack" className="object-cover w-full h-full" />
                             </div>
                             <div>
                                 <div className="flex items-center justify-center gap-4 mb-4">

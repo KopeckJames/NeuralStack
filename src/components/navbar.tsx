@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
-  { name: "Industries", href: "/industries" },
+  { name: "LegitScript", href: "/legitscript" },
+  { name: "AI Search", href: "/ai-search" },
   { name: "Work", href: "/portfolio" },
-  { name: "Process", href: "/process" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
@@ -43,7 +43,7 @@ export function Navbar() {
             </Link>
           ))}
           <Button size="sm" asChild>
-            <Link href="/contact">Free Consultation</Link>
+            <Link href="/contact">Free Strategy Call</Link>
           </Button>
         </nav>
 
@@ -68,7 +68,7 @@ export function Navbar() {
                   </Link>
                 ))}
                 <Button className="mt-4" asChild onClick={() => setIsOpen(false)}>
-                  <Link href="/contact">Free Consultation</Link>
+                  <Link href="/contact">Free Strategy Call</Link>
                 </Button>
               </div>
             </SheetContent>

@@ -11,71 +11,53 @@ export const metadata: Metadata = {
     alternates: { canonical: "/portfolio" },
 };
 
-// NOTE: Result lines are intentionally qualitative. Swap in real, verified
-// metrics per client where you have them (e.g. "cut cost-per-lead 42%").
+// Client names are left out on purpose. Swap a card's name for the real brand
+// only once that client has agreed to be named.
 const clients = [
     {
-        name: "Victory Medical",
-        category: "Medical Practice",
+        name: "Multi-Location Pharmacy Group",
+        category: "Pharmacy & Wellness Retail",
         image: null,
         gradient: "from-primary/30 to-secondary/20",
-        tags: ["Paid Ads", "SEO", "Google Business Profile", "Compliance"],
+        tags: ["Meta Ads", "Dashboard", "iOS App", "AI Search", "Website"],
         summary:
-            "Full-funnel growth for a multi-service medical practice — compliant paid campaigns, local SEO, and profile management driving new-patient volume.",
+            "Consult and seasonal Meta campaigns, a live dashboard joining ad spend with pharmacy fills and store sales, a patient iOS app wired into the pharmacy system, and a certification-safe website we update weekly.",
     },
     {
-        name: "Victory Med Spa",
-        category: "Med Spa & Aesthetics",
+        name: "Multi-Brand Medical Group",
+        category: "Medical, Med Spa & Weight Loss",
         image: null,
         gradient: "from-secondary/30 to-primary/20",
-        tags: ["Paid Social", "Local SEO", "In-Person Content", "GBP"],
+        tags: ["Google Ads", "Meta Ads", "Websites", "Dashboard", "Security"],
         summary:
-            "Local domination for a med spa — Google Business Profile optimization, paid social, and on-site content shoots turning treatments into booked appointments.",
+            "Agency of record across several brands: Google and Meta campaigns, rebuilt websites, a group performance dashboard, ChatGPT listing verification, and cleanup of a hacked site carrying injected spam pages.",
     },
     {
-        name: "Victory Rejuvenate",
-        category: "Regenerative & Injectables",
+        name: "Concierge Telehealth Platform",
+        category: "Multi-State Telehealth",
         image: null,
         gradient: "from-primary/30 to-accent/20",
-        tags: ["Injectables", "Peptides", "Ad Compliance", "Content"],
+        tags: ["LegitScript", "Compliance Audit", "Policy Rewrites"],
         summary:
-            "Marketing for one of the toughest categories to advertise — compliant creative and funnels for injectable and regenerative treatments that stay live and convert.",
+            "A full LegitScript readiness audit across the website and apps, a ranked gap report, ready-to-paste privacy and policy language, and support through the reviewer's questions.",
     },
     {
-        name: "Victory Select",
-        category: "Premium Health Membership",
-        image: null,
-        gradient: "from-secondary/30 to-accent/20",
-        tags: ["Brand", "Paid Media", "Website", "Email"],
-        summary:
-            "Premium positioning and lead generation for a concierge-tier health brand — website, paid media, and lifecycle campaigns built for a discerning audience.",
-    },
-    {
-        name: "Upper Extremity ATX",
-        category: "Orthopedic Specialty",
-        image: null,
-        gradient: "from-primary/25 to-primary/10",
-        tags: ["Local SEO", "Authority Content", "GBP", "Paid Search"],
-        summary:
-            "Local authority for a hand & upper-extremity specialty practice — SEO, Google Business Profile, and high-intent paid search driving qualified referrals.",
-    },
-    {
-        name: "Velvet Water TX",
-        category: "Luxury Home Services",
+        name: "Luxury Water Treatment Company",
+        category: "Premium Home Services",
         image: "/velvet_screenshot.png",
         gradient: "from-accent/30 to-primary/20",
-        tags: ["Website", "E-commerce", "Lead Capture", "Automation"],
+        tags: ["Website", "Custom CRM", "Sales Tools", "SEO"],
         summary:
-            "A high-performance digital showroom designed to capture luxury leads and streamline booking — conversion-focused build with automated lead workflows.",
+            "A full digital stack: marketing website, a custom CRM and sales tools, an analytics integration, and a keyword tracking program.",
     },
     {
-        name: "Be Above Media",
-        category: "Content & Production Partner",
+        name: "Medical Practice Websites",
+        category: "Web Builds & Care Plans",
         image: null,
-        gradient: "from-secondary/25 to-primary/15",
-        tags: ["Video", "Photo", "UGC", "Brand"],
+        gradient: "from-primary/25 to-primary/10",
+        tags: ["Next.js", "Hosting", "Same-Day Changes"],
         summary:
-            "The production engine behind our in-person content days — professional photo and video that fuels ad creative and organic social across our client roster.",
+            "Custom Next.js sites for independent practices, hosted and maintained by us, with change requests handled the same day.",
     },
 ];
 
@@ -86,8 +68,8 @@ export default function Portfolio() {
                 <Badge variant="outline" className="mb-6">Client Work</Badge>
                 <h1 className="text-4xl md:text-6xl font-bold mb-8 italic">Growth We&apos;re Proud Of.</h1>
                 <p className="text-xl text-muted-foreground">
-                    A look at the health, medical, and premium brands we help grow — compliantly,
-                    and with a full-funnel approach.
+                    A look at the work behind our 2026 results. We keep client names private
+                    unless they&apos;ve asked to be featured.
                 </p>
             </div>
 
@@ -131,8 +113,8 @@ export default function Portfolio() {
             <div className="mt-24 glass p-12 rounded-3xl text-center border-primary/20">
                 <h2 className="text-3xl font-bold mb-6">Want results like these?</h2>
                 <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-                    Whether you&apos;re a clinic, med spa, or specialty practice, we&apos;ll build the full
-                    funnel — and keep it compliant.
+                    Clinic, pharmacy, med spa or telehealth brand, we&apos;ll get you approved, advertised,
+                    and measured on real revenue.
                 </p>
                 <Button size="lg" asChild>
                     <Link href="/contact">Start the Conversation</Link>

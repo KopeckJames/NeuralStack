@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Github, Linkedin, Twitter, Mail, MapPin, ArrowRight } from "lucide-react";
 
 const serviceLinks = [
-    { name: "Paid Media & Ads", href: "/services" },
-    { name: "Ad Compliance & Policy", href: "/services" },
-    { name: "SEO", href: "/services" },
-    { name: "Google Business Profile", href: "/services" },
-    { name: "Web Design & Dev", href: "/services" },
-    { name: "Content Creation", href: "/services" },
+    { name: "LegitScript & Compliance", href: "/legitscript" },
+    { name: "Paid Media", href: "/services#paid-media" },
+    { name: "AI Search Visibility", href: "/ai-search" },
+    { name: "Performance Dashboards", href: "/services#dashboards" },
+    { name: "Websites", href: "/services#websites" },
+    { name: "Apps & Integrations", href: "/services#apps" },
 ];
 
 const companyLinks = [

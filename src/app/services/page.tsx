@@ -5,113 +5,130 @@ import {
     CheckCircle2,
     ChevronRight,
     Megaphone,
-    ShieldCheck,
     Search,
     MapPin,
     Laptop,
     Camera,
+    FileCheck,
+    Sparkles,
+    Gauge,
+    Code,
 } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Services — Paid Ads, SEO, GBP, Web & Content",
+    title: "Services — LegitScript, Paid Media, AI Search, Dashboards, Web & Apps",
     description:
-        "Full-service digital marketing built for regulated industries: paid media, ad compliance, SEO, Google Business Profile management, websites, and in-person content creation.",
+        "Compliance-first growth for regulated businesses: LegitScript certification and ad compliance, paid media measured on revenue, AI search visibility, custom performance dashboards, Next.js websites, and custom apps and integrations.",
     alternates: { canonical: "/services" },
 };
 
 const services = [
     {
-        title: "Paid Media & Advertising",
+        id: "legitscript",
+        title: "LegitScript & Ad Compliance",
         description:
-            "Full-funnel ad campaigns that pass review and drive real patients, bookings, and revenue.",
+            "Our signature specialty. We get you certified and approved, and keep you live, in the categories that shut everyone else down.",
         features: [
-            "Google Ads & Performance Max",
+            "LegitScript readiness audit with a ranked gap report",
+            "Application prep, submission and reviewer Q&A",
+            "Google & Meta health and medical approvals",
+            "Claims and landing page compliance reviews",
+            "GLP-1, peptide, injectable and pharmacy policy",
+            "Appeals and reinstatement when accounts get flagged",
+        ],
+        icon: FileCheck,
+        color: "text-secondary",
+        featured: true,
+        href: "/legitscript",
+    },
+    {
+        id: "paid-media",
+        title: "Paid Media, Measured on Revenue",
+        description:
+            "Campaigns judged by booked consults, prescriptions filled and store sales, not clicks.",
+        features: [
             "Meta (Facebook & Instagram) Ads",
-            "Reddit, X, and Apple Search Ads",
-            "ChatGPT / AI-native ad placements",
-            "Amazon & retail media",
-            "Conversion tracking & attribution",
+            "Google Search & Performance Max",
+            "Reddit Ads",
+            "ChatGPT and Apple ad placements as they open",
+            "Seasonal, community and in-store promotions",
+            "Conversion tracking tied to real sales",
         ],
         icon: Megaphone,
         color: "text-primary",
     },
     {
-        title: "Ad Compliance & Policy",
+        id: "ai-search",
+        title: "AI Search Visibility",
         description:
-            "Our signature specialty. We get you approved — and keep you live — in the categories that shut everyone else down.",
+            "Patients now ask ChatGPT and Gemini who to see. We make sure the answer is you.",
         features: [
-            "Google & Meta health/medical certification",
-            "LegitScript & pharmacy/telehealth review",
-            "Medical weight loss, GLP-1 & peptide policy",
-            "Injectable & aesthetics ad strategy",
-            "Landing page & claims compliance audits",
-            "Appeal & reinstatement management",
+            "AI answer audits for your top local searches",
+            "Answer-ready service pages and FAQs",
+            "Schema markup and llms.txt",
+            "ChatGPT and Apple business listings, claimed and verified",
+            "Directory and citation outreach",
+            "Classic technical and local SEO",
         ],
-        icon: ShieldCheck,
+        icon: Sparkles,
         color: "text-secondary",
-        featured: true,
+        href: "/ai-search",
     },
     {
-        title: "Search Engine Optimization",
+        id: "dashboards",
+        title: "Custom Performance Dashboards",
         description:
-            "Own the searches your patients make — technical, local, and content SEO that compounds.",
+            "Every number that matters in one live view, from ad click to prescription to register.",
         features: [
-            "Technical SEO & Core Web Vitals",
-            "Local SEO & map-pack rankings",
-            "Content strategy & topical authority",
-            "Medical & YMYL content that ranks",
-            "Schema markup & rich results",
-            "AI search / answer-engine visibility",
+            "Meta, Google Ads, GA4 and Search Console in one place",
+            "POS, offer and pharmacy fill data joined to spend",
+            "QR code tracking for TV, print and in-store campaigns",
+            "Owner and physician executive views",
+            "Weekly and monthly reporting built in",
+            "No per-seat reporting software to pay for",
         ],
-        icon: Search,
+        icon: Gauge,
         color: "text-primary",
     },
     {
-        title: "Google Business Profile",
+        id: "websites",
+        title: "Websites Built Like Software",
         description:
-            "The highest-intent real estate in local search — optimized, protected, and consistently updated.",
+            "Fast, secure Next.js sites that change as fast as your marketing does.",
         features: [
-            "Multi-location profile management",
-            "Review generation & response",
-            "Local post & offer scheduling",
-            "Photo, service & product optimization",
-            "Suspension prevention & reinstatement",
-            "Local ranking & insights reporting",
-        ],
-        icon: MapPin,
-        color: "text-primary",
-    },
-    {
-        title: "Website Design & Development",
-        description:
-            "Fast, modern, conversion-focused sites — the same engineering stack this site is built on.",
-        features: [
-            "Custom Next.js sites & landing pages",
-            "Conversion rate optimization (CRO)",
-            "Booking, intake & lead-capture flows",
-            "Accessibility & performance",
-            "HIPAA-conscious builds",
-            "Analytics & tracking setup",
+            "Custom Next.js sites and landing pages on Vercel",
+            "Booking, intake and lead capture flows",
+            "Patient education libraries and blogs",
+            "Same-day change requests",
+            "Security monitoring and hacked-site cleanup",
+            "Privacy-safe analytics and tracking",
         ],
         icon: Laptop,
         color: "text-accent",
     },
     {
-        title: "Content Creation",
+        id: "apps",
+        title: "Custom Apps & Integrations",
         description:
-            "Everything the campaigns run on — including on-site, in-person shoots that make the difference.",
+            "When off-the-shelf software doesn't fit, we build the tool, and connect it to the systems you already run.",
         features: [
-            "In-person photo & video production",
-            "Short-form & UGC-style social content",
-            "Ad creative & A/B variations",
-            "Organic social management",
-            "Email & SMS campaigns",
-            "AI-assisted content at scale",
+            "Patient-facing iOS apps",
+            "Pharmacy system and point-of-sale API integrations",
+            "Custom CRMs and sales tools",
+            "AI agents for ads, landing pages and intake",
+            "Workflow automation",
+            "HIPAA-conscious architecture",
         ],
-        icon: Camera,
+        icon: Code,
         color: "text-secondary",
     },
+];
+
+const supporting = [
+    { title: "Google Business Profile & Apple Business", icon: MapPin },
+    { title: "Local SEO & Reviews", icon: Search },
+    { title: "Content, Blogs & AI-Assisted Creative", icon: Camera },
 ];
 
 const servicesJsonLd = {
@@ -143,11 +160,11 @@ export default function Services() {
             <div className="max-w-4xl mx-auto text-center mb-20">
                 <Badge variant="outline" className="mb-6">What We Do</Badge>
                 <h1 className="text-4xl md:text-6xl font-bold mb-8">
-                    One Team. The Whole Funnel.
+                    Certified. Advertised. Found. Measured.
                 </h1>
                 <p className="text-xl text-muted-foreground">
-                    From the first ad impression to the booked appointment, we own every step —
-                    with a specialty in the regulated categories most agencies won&apos;t touch.
+                    Six services drawn from the work that delivered most for our clients, with a
+                    specialty in the regulated categories most agencies won&apos;t touch.
                 </p>
             </div>
 
@@ -155,7 +172,8 @@ export default function Services() {
                 {services.map((service) => (
                     <Card
                         key={service.title}
-                        className={`glass transition-all flex flex-col ${service.featured
+                        id={service.id}
+                        className={`scroll-mt-24 glass transition-all flex flex-col ${service.featured
                             ? "border-secondary/40 ring-1 ring-secondary/30"
                             : "border-primary/10 hover:border-primary/30"
                             }`}
@@ -172,7 +190,7 @@ export default function Services() {
                             <CardTitle className="text-2xl font-bold mb-3">{service.title}</CardTitle>
                             <p className="text-muted-foreground">{service.description}</p>
                         </CardHeader>
-                        <CardContent className="flex-grow">
+                        <CardContent className="flex-grow flex flex-col">
                             <ul className="space-y-3">
                                 {service.features.map((feature) => (
                                     <li key={feature} className="flex items-start gap-3">
@@ -181,9 +199,28 @@ export default function Services() {
                                     </li>
                                 ))}
                             </ul>
+                            {service.href && (
+                                <Link href={service.href} className="mt-6 text-primary font-bold inline-flex items-center group">
+                                    Learn more{" "}
+                                    <ChevronRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                                </Link>
+                            )}
                         </CardContent>
                     </Card>
                 ))}
+            </div>
+
+            {/* Supporting services */}
+            <div className="max-w-4xl mx-auto mb-24 text-center">
+                <h2 className="text-2xl font-bold mb-6">Also Included When You Need Them</h2>
+                <div className="flex flex-wrap justify-center gap-3">
+                    {supporting.map((s) => (
+                        <span key={s.title} className="px-5 py-2.5 rounded-full glass border border-primary/20 text-sm font-medium inline-flex items-center gap-2">
+                            <s.icon className="w-4 h-4 text-primary" />
+                            {s.title}
+                        </span>
+                    ))}
+                </div>
             </div>
 
             {/* Packages / add-on note */}
@@ -192,9 +229,9 @@ export default function Services() {
                 <h2 className="text-3xl font-bold mb-6">Built Around Your Goals</h2>
                 <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
                     Every engagement is scoped to what you actually need — a single service or a
-                    full-funnel retainer. Packages can include{" "}
-                    <strong className="text-foreground">in-person content creation days</strong>, where we
-                    come on-site to shoot the photo and video your ads and social run on.
+                    full-funnel retainer, or a fixed-fee project like a LegitScript certification or a
+                    custom dashboard. Every engagement starts with a{" "}
+                    <strong className="text-foreground">free strategy call</strong> and a written scope.
                 </p>
                 <Link href="/contact" className="text-primary font-bold inline-flex items-center group">
                     Get a custom quote{" "}

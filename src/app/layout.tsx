@@ -20,11 +20,11 @@ const fontBody = Open_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://neurstack.com"),
   title: {
-    default: "Neural Stack | Compliance-First Digital Marketing for Health & Medical Brands",
+    default: "Neural Stack | Compliance-First Growth for Health & Medical Brands",
     template: "%s | Neural Stack",
   },
   description:
-    "Neural Stack is a full-service digital marketing agency specializing in regulated health & medical advertising. Websites, SEO, Google Business Profile management, content, and paid campaigns on Google, Meta, Reddit, X & more — built to pass policy review. Austin, TX.",
+    "Neural Stack helps regulated health & medical businesses grow: LegitScript certification and ad compliance, paid media measured on revenue, AI search visibility, custom performance dashboards, and the websites and apps that tie it together. Austin, TX.",
   applicationName: "Neural Stack",
   authors: [{ name: "Neural Stack", url: "https://neurstack.com" }],
   creator: "Neural Stack",
@@ -42,6 +42,11 @@ export const metadata: Metadata = {
     "Google Ads compliance",
     "Meta health ads",
     "LegitScript certification",
+    "LegitScript consultant",
+    "AI search visibility",
+    "ChatGPT SEO",
+    "pharmacy marketing",
+    "custom marketing dashboard",
     "local SEO",
     "Google Business Profile management",
     "Austin marketing agency",
@@ -64,7 +69,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Neural Stack | Compliance-First Digital Marketing",
     description:
-      "Paid ads, SEO, GBP, websites & content for regulated health & medical brands — built to pass policy review.",
+      "LegitScript, compliant paid media, AI search, dashboards, websites and apps for regulated health & medical brands.",
     url: "https://neurstack.com",
     siteName: "Neural Stack",
     type: "website",
@@ -82,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Neural Stack | Compliance-First Digital Marketing",
     description:
-      "Paid ads, SEO, GBP, websites & content for regulated health & medical brands — built to pass policy review.",
+      "LegitScript, compliant paid media, AI search, dashboards, websites and apps for regulated health & medical brands.",
     images: ["/brain_still.png"],
   },
 };
@@ -140,6 +145,10 @@ const jsonLd = {
         "Google Ads policy",
         "Meta advertising policy",
         "LegitScript certification",
+        "AI search visibility",
+        "pharmacy marketing",
+        "marketing analytics dashboards",
+        "Next.js web development",
         "local SEO",
         "Google Business Profile management",
       ],
