@@ -133,9 +133,6 @@ export function BrainScroll() {
                     <h2 className="text-3xl md:text-5xl font-bold text-white drop-shadow-lg">
                         Every Discipline, One Mind
                     </h2>
-                    <p className="text-blue-100/70 text-sm md:text-base mt-3 hidden md:block">
-                        Scroll to see how each service maps to the way a brain actually works.
-                    </p>
                 </div>
 
                 {/* Rotating brain video */}
