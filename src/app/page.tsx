@@ -11,43 +11,56 @@ import {
   FileCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { BrainScroll } from "@/components/brain-scroll";
+import {
+  ComplianceVisual,
+  PaidMediaVisual,
+  AiSearchVisual,
+  DashboardVisual,
+  WebsiteVisual,
+  AppsVisual,
+} from "@/components/service-visuals";
 
 const services = [
   {
     title: "LegitScript & Ad Compliance",
+    visual: ComplianceVisual,
     desc: "Readiness audits, application prep and reviewer Q&A, plus ad approvals that stay live.",
     icon: FileCheck,
     href: "/legitscript",
   },
   {
     title: "Paid Media, Measured on Revenue",
+    visual: PaidMediaVisual,
     desc: "Meta and Google campaigns judged by booked consults, prescriptions and store sales.",
     icon: Megaphone,
     href: "/services#paid-media",
   },
   {
     title: "AI Search Visibility",
+    visual: AiSearchVisual,
     desc: "Be the business ChatGPT, Gemini and Google AI recommend when patients ask.",
     icon: Sparkles,
     href: "/ai-search",
   },
   {
     title: "Custom Performance Dashboards",
+    visual: DashboardVisual,
     desc: "Ads, analytics, POS and pharmacy data in one live view of what actually pays.",
     icon: Gauge,
     href: "/services#dashboards",
   },
   {
     title: "Websites Built Like Software",
+    visual: WebsiteVisual,
     desc: "Fast Next.js sites and landing pages with same-day changes and security monitoring.",
     icon: Laptop,
     href: "/services#websites",
   },
   {
     title: "Custom Apps & Integrations",
+    visual: AppsVisual,
     desc: "Patient apps, CRMs and AI tools wired into the systems you already run.",
     icon: Code,
     href: "/services#apps",
@@ -126,16 +139,26 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s) => (
-              <Link key={s.title} href={s.href} className="block">
-                <Card className="glass border-primary/10 hover:border-primary/30 transition-all group/card h-full">
-                  <CardContent className="pt-8">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 border border-primary/20 group-hover/card:scale-110 transition-transform">
-                      <s.icon className="w-6 h-6 text-primary" />
+              <Link key={s.title} href={s.href} className="group/card block rounded-2xl p-px bg-gradient-to-br from-primary/40 via-white/5 to-secondary/40 hover:from-primary hover:to-secondary transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(233,30,99,0.55)]">
+                <div className="h-full rounded-2xl overflow-hidden bg-[#0B0F47]/90 backdrop-blur-sm flex flex-col">
+                  <div className="relative aspect-[2/1] overflow-hidden">
+                    <div className="absolute inset-0 transition-transform duration-500 group-hover/card:scale-105">
+                      <s.visual />
+                    </div>
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0B0F47] to-transparent" />
+                  </div>
+                  <div className="relative px-6 pb-7 -mt-7 flex-grow flex flex-col">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-4 shadow-lg shadow-secondary/30 ring-4 ring-[#0B0F47]">
+                      <s.icon className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="font-bold mb-2 text-lg">{s.title}</h3>
-                    <p className="text-sm text-muted-foreground">{s.desc}</p>
-                  </CardContent>
-                </Card>
+                    <p className="text-sm text-muted-foreground flex-grow">{s.desc}</p>
+                    <span className="mt-5 text-sm font-semibold text-secondary inline-flex items-center">
+                      Learn more
+                      <ArrowRight className="ml-1.5 w-4 h-4 group-hover/card:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>
