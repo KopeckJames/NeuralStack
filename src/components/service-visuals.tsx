@@ -8,7 +8,7 @@ const P = "#9C27B0";
 const K = "#E91E63";
 const L = "#C77DFF";
 
-function Frame({ id, children }: { id: string; children: ReactNode }) {
+export function Frame({ id, children }: { id: string; children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 400 200"

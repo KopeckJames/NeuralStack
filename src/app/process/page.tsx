@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
+import { ArtCard, type Motif } from "@/components/card-art";
 import { Search, ShieldCheck, PenTool, Rocket, TrendingUp, BarChart3 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -15,36 +16,42 @@ const steps = [
         description:
             "We dig into your goals, offers, funnel, and current marketing. What's working, what's leaking, and where the fastest wins are.",
         icon: Search,
+        motif: "audit" as Motif,
     },
     {
         title: "Compliance Review",
         description:
             "Before a dollar is spent, we pressure-test your offers, claims, and landing pages against platform policy — so nothing gets flagged after launch.",
         icon: ShieldCheck,
+        motif: "compliance" as Motif,
     },
     {
         title: "Strategy & Creative",
         description:
             "Channel plan, budgets, targeting, and the creative to match — including on-site content shoots when the campaign calls for it.",
         icon: PenTool,
+        motif: "pen" as Motif,
     },
     {
         title: "Build & Launch",
         description:
             "Landing pages, tracking, and campaigns go live across the right platforms — Google, Meta, Reddit, X, and beyond — wired for clean attribution.",
         icon: Rocket,
+        motif: "rocket" as Motif,
     },
     {
         title: "Optimize & Scale",
         description:
             "We read the data daily, cut what doesn't convert, and pour budget into what does — scaling spend only as the numbers earn it.",
         icon: TrendingUp,
+        motif: "paid-media" as Motif,
     },
     {
         title: "Report & Refine",
         description:
             "Clear, no-fluff reporting tied to the metrics that matter: cost per lead, booked appointments, and revenue — not vanity numbers.",
         icon: BarChart3,
+        motif: "report" as Motif,
     },
 ];
 
@@ -75,16 +82,16 @@ export default function Process() {
                             </div>
 
                             <div className="flex-1">
-                                <div className={`glass p-8 rounded-2xl border-primary/10 hover:border-primary/30 transition-all ${index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'}`}>
-                                    <div className="flex items-center gap-4 mb-4">
-                                        <div className="p-2 bg-primary/10 rounded-lg">
-                                            <step.icon className="w-6 h-6 text-primary" />
-                                        </div>
-                                        <span className="text-primary font-bold">Step 0{index + 1}</span>
-                                    </div>
+                                <ArtCard
+                                    motif={step.motif}
+                                    uid={`proc-${index}`}
+                                    icon={step.icon}
+                                    className={index % 2 === 0 ? "md:mr-12" : "md:ml-12"}
+                                >
+                                    <span className="text-secondary font-bold mb-2">Step 0{index + 1}</span>
                                     <h3 className="text-2xl font-bold mb-4">{step.title}</h3>
                                     <p className="text-muted-foreground leading-relaxed">{step.description}</p>
-                                </div>
+                                </ArtCard>
                             </div>
                             <div className="hidden md:block flex-1" />
                         </div>

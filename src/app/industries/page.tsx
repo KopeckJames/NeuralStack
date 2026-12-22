@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArtCard, type Motif } from "@/components/card-art";
 import {
     Syringe,
     Scale,
@@ -59,36 +59,42 @@ const verticals = [
         description:
             "GLP-1s, semaglutide, tirzepatide. We navigate the exact policy landmines — prescription claims, before/afters, restricted terms — that get weight-loss accounts suspended, and run campaigns that stay live and convert.",
         icon: Scale,
+        motif: "scale" as Motif,
     },
     {
         title: "Peptides & Hormone Therapy",
         description:
             "One of the hardest categories to advertise anywhere. We build compliant funnels and creative that pass review across Google, Meta, and Reddit without triggering restricted-substance flags.",
         icon: HeartPulse,
+        motif: "molecule" as Motif,
     },
     {
         title: "Injectables & Aesthetics",
         description:
             "Botox, fillers, and injectable treatments. Compliant claims, proper disclaimers, and creative that markets results without violating cosmetic and health policy.",
         icon: Syringe,
+        motif: "droplet" as Motif,
     },
     {
         title: "Med Spas & Wellness",
         description:
             "Full-funnel growth for med spas — local SEO, Google Business Profile, paid social, and in-person content shoots that turn treatment rooms into a booked calendar.",
         icon: Sparkles,
+        motif: "spa" as Motif,
     },
     {
         title: "Telehealth & Clinics",
         description:
             "Multi-location practices and virtual-first clinics. Scalable campaigns, HIPAA-conscious tracking, and profile management across every location you operate.",
         icon: Stethoscope,
+        motif: "telehealth" as Motif,
     },
     {
         title: "Specialty & Surgical",
         description:
             "Orthopedic, hand & upper-extremity, and specialty practices. Authority-building content, local dominance, and referral-driving campaigns for higher-consideration care.",
         icon: ShieldCheck,
+        motif: "pulse" as Motif,
     },
 ];
 
@@ -151,20 +157,12 @@ export default function Industries() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
                         {verticals.map((v) => (
-                            <Card
-                                key={v.title}
-                                className="glass border-primary/10 hover:border-secondary/30 transition-all flex flex-col"
-                            >
-                                <CardContent className="pt-8">
-                                    <div className="p-3 bg-secondary/10 w-fit rounded-xl mb-6">
-                                        <v.icon className="w-8 h-8 text-secondary" />
-                                    </div>
-                                    <h3 className="text-xl font-bold mb-3">{v.title}</h3>
-                                    <p className="text-muted-foreground text-sm leading-relaxed">
-                                        {v.description}
-                                    </p>
-                                </CardContent>
-                            </Card>
+                            <ArtCard key={v.title} motif={v.motif} uid={`ind-${v.motif}`} icon={v.icon}>
+                                <h3 className="text-xl font-bold mb-3">{v.title}</h3>
+                                <p className="text-muted-foreground text-sm leading-relaxed">
+                                    {v.description}
+                                </p>
+                            </ArtCard>
                         ))}
                     </div>
 

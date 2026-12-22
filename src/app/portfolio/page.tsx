@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArtCard, type Motif } from "@/components/card-art";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -13,39 +13,35 @@ export const metadata: Metadata = {
 
 // Client names are left out on purpose. Swap a card's name for the real brand
 // only once that client has agreed to be named.
-const clients = [
+const clients: { name: string; category: string; motif: Motif; tags: string[]; summary: string }[] = [
     {
         name: "Multi-Location Pharmacy Group",
+        motif: "pharmacy",
         category: "Pharmacy & Wellness Retail",
-        image: null,
-        gradient: "from-primary/30 to-secondary/20",
         tags: ["Meta Ads", "Dashboard", "iOS App", "AI Search", "Website"],
         summary:
             "Consult and seasonal Meta campaigns, a live dashboard joining ad spend with pharmacy fills and store sales, a patient iOS app wired into the pharmacy system, and a certification-safe website we update weekly.",
     },
     {
         name: "Multi-Brand Medical Group",
+        motif: "medical-group",
         category: "Medical, Med Spa & Weight Loss",
-        image: null,
-        gradient: "from-secondary/30 to-primary/20",
         tags: ["Google Ads", "Meta Ads", "Websites", "Dashboard", "Security"],
         summary:
             "Agency of record across several brands: Google and Meta campaigns, rebuilt websites, a group performance dashboard, ChatGPT listing verification, and cleanup of a hacked site carrying injected spam pages.",
     },
     {
         name: "Concierge Telehealth Platform",
+        motif: "telehealth",
         category: "Multi-State Telehealth",
-        image: null,
-        gradient: "from-primary/30 to-accent/20",
         tags: ["LegitScript", "Compliance Audit", "Policy Rewrites"],
         summary:
             "A full LegitScript readiness audit across the website and apps, a ranked gap report, ready-to-paste privacy and policy language, and support through the reviewer's questions.",
     },
     {
         name: "Medical Practice Websites",
+        motif: "website",
         category: "Web Builds & Care Plans",
-        image: null,
-        gradient: "from-primary/25 to-primary/10",
         tags: ["Next.js", "Hosting", "Same-Day Changes"],
         summary:
             "Custom Next.js sites for independent practices, hosted and maintained by us, with change requests handled the same day.",
@@ -66,38 +62,16 @@ export default function Portfolio() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
                 {clients.map((client) => (
-                    <Card
-                        key={client.name}
-                        className="overflow-hidden border-none glass hover:ring-1 ring-primary/40 transition-all h-full flex flex-col"
-                    >
-                        <div className="aspect-video relative overflow-hidden">
-                            {client.image ? (
-                                <img
-                                    src={client.image}
-                                    alt={client.name}
-                                    className="object-cover w-full h-full"
-                                />
-                            ) : (
-                                <div
-                                    className={`w-full h-full bg-gradient-to-br ${client.gradient} flex items-center justify-center`}
-                                >
-                                    <span className="text-2xl font-bold tracking-tight text-white/90 px-6 text-center drop-shadow-lg">
-                                        {client.name}
-                                    </span>
-                                </div>
-                            )}
+                    <ArtCard key={client.name} motif={client.motif} uid={`work-${client.motif}`}>
+                        <p className="text-sm text-secondary font-semibold mb-2">{client.category}</p>
+                        <h3 className="text-xl font-bold mb-3">{client.name}</h3>
+                        <p className="text-muted-foreground text-sm mb-4 flex-grow">{client.summary}</p>
+                        <div className="flex flex-wrap gap-2 mt-auto">
+                            {client.tags.map((tag) => (
+                                <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                            ))}
                         </div>
-                        <CardContent className="p-6 flex-grow flex flex-col">
-                            <p className="text-sm text-secondary font-semibold mb-2">{client.category}</p>
-                            <h3 className="text-xl font-bold mb-3">{client.name}</h3>
-                            <p className="text-muted-foreground text-sm mb-4 flex-grow">{client.summary}</p>
-                            <div className="flex flex-wrap gap-2 mt-auto">
-                                {client.tags.map((tag) => (
-                                    <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
-                                ))}
-                            </div>
-                        </CardContent>
-                    </Card>
+                    </ArtCard>
                 ))}
             </div>
 

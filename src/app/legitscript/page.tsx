@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CheckCircle2, FileCheck, ClipboardList, MessagesSquare, ShieldCheck, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArtCard, type Motif } from "@/components/card-art";
 
 export const metadata: Metadata = {
     title: "LegitScript Certification Consulting — Readiness Audit to Approval",
@@ -12,9 +12,10 @@ export const metadata: Metadata = {
     alternates: { canonical: "/legitscript" },
 };
 
-const phases = [
+const phases: { icon: typeof ClipboardList; motif: Motif; title: string; points: string[] }[] = [
     {
         icon: ClipboardList,
+        motif: "audit",
         title: "1. Readiness audit & gap report",
         points: [
             "Every domain, booking flow and app reviewed against LegitScript's healthcare standards",
@@ -26,6 +27,7 @@ const phases = [
     },
     {
         icon: FileCheck,
+        motif: "documents",
         title: "2. Application prep & submission",
         points: [
             "Working session to walk through the gap report with your team",
@@ -36,6 +38,7 @@ const phases = [
     },
     {
         icon: MessagesSquare,
+        motif: "qa",
         title: "3. Reviewer Q&A through decision",
         points: [
             "We draft responses to every analyst question",
@@ -106,22 +109,17 @@ export default function LegitScript() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24 max-w-6xl mx-auto">
                 {phases.map((p) => (
-                    <Card key={p.title} className="glass border-primary/10 hover:border-primary/30 transition-all">
-                        <CardContent className="pt-8">
-                            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 border border-primary/20">
-                                <p.icon className="w-6 h-6 text-secondary" />
-                            </div>
-                            <h2 className="text-xl font-bold mb-4">{p.title}</h2>
-                            <ul className="space-y-3">
-                                {p.points.map((pt) => (
-                                    <li key={pt} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                                        <span>{pt}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </CardContent>
-                    </Card>
+                    <ArtCard key={p.title} motif={p.motif} uid={`leg-${p.motif}`} icon={p.icon}>
+                        <h2 className="text-xl font-bold mb-4">{p.title}</h2>
+                        <ul className="space-y-3">
+                            {p.points.map((pt) => (
+                                <li key={pt} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                                    <span>{pt}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </ArtCard>
                 ))}
             </div>
 

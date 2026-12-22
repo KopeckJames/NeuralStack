@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArtCard, type Motif } from "@/components/card-art";
 import { ShieldCheck, Megaphone, Users, MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -105,37 +105,40 @@ export default function About() {
                             {[
                                 {
                                     category: "Paid Ad Platforms",
+                                    motif: "paid-media" as Motif,
                                     items: ["Meta Ads", "Google Ads", "Reddit Ads", "ChatGPT Ads", "Apple Ads"],
                                 },
                                 {
                                     category: "SEO & Local",
+                                    motif: "listing" as Motif,
                                     items: ["AI Search (ChatGPT, Gemini)", "Google Search Console", "Google Business Profile", "Local SEO", "Schema / JSON-LD", "GA4"],
                                 },
                                 {
                                     category: "Content & Creative",
+                                    motif: "pen" as Motif,
                                     items: ["Blogs & Patient Guides", "AI-Assisted Image & Video", "Ad Creative", "Email & SMS", "Social Management"],
                                 },
                                 {
                                     category: "Compliance",
+                                    motif: "compliance" as Motif,
                                     items: ["Google Health Cert", "Meta Health & Wellness", "LegitScript", "Telehealth / Pharmacy Policy", "Claims Review"],
                                 },
                                 {
                                     category: "Web & Engineering",
+                                    motif: "website" as Motif,
                                     items: ["Next.js", "React", "Vercel", "iOS (Swift)", "API Integrations", "Custom Dashboards", "AI Agents"],
                                 },
                             ].map((group) => (
-                                <Card key={group.category} className="glass border-primary/10 hover:border-primary/30 transition-all duration-300 overflow-hidden">
-                                    <CardContent className="pt-8">
-                                        <h3 className="text-lg font-bold mb-4 text-primary uppercase tracking-widest">{group.category}</h3>
-                                        <div className="flex flex-wrap gap-2">
-                                            {group.items.map((item) => (
-                                                <Badge key={item} variant="secondary" className="bg-white/5 border-white/10 hover:bg-white/10 transition-colors">
-                                                    {item}
-                                                </Badge>
-                                            ))}
-                                        </div>
-                                    </CardContent>
-                                </Card>
+                                <ArtCard key={group.category} motif={group.motif} uid={`about-${group.motif}`}>
+                                    <h3 className="text-lg font-bold mb-4 text-primary uppercase tracking-widest">{group.category}</h3>
+                                    <div className="flex flex-wrap gap-2">
+                                        {group.items.map((item) => (
+                                            <Badge key={item} variant="secondary" className="bg-white/5 border-white/10 hover:bg-white/10 transition-colors">
+                                                {item}
+                                            </Badge>
+                                        ))}
+                                    </div>
+                                </ArtCard>
                             ))}
                         </div>
                     </div>

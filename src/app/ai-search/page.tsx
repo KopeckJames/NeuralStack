@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CheckCircle2, Sparkles, Search, FileText, MapPin, Link2, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArtCard, type Motif } from "@/components/card-art";
 
 export const metadata: Metadata = {
     title: "AI Search Visibility — Get Recommended by ChatGPT, Gemini & Google AI",
@@ -12,24 +12,28 @@ export const metadata: Metadata = {
     alternates: { canonical: "/ai-search" },
 };
 
-const steps = [
+const steps: { icon: typeof Search; motif: Motif; title: string; body: string }[] = [
     {
         icon: Search,
+        motif: "ai-audit",
         title: "Audit the answers",
         body: "We ask ChatGPT, Gemini and Google AI the questions your customers ask, like “best peptide clinic in Austin”, and record who gets recommended and why.",
     },
     {
         icon: FileText,
+        motif: "faq-page",
         title: "Build answer-ready pages",
         body: "Service pages and FAQs written to be quoted, with schema markup and an llms.txt file so AI systems understand exactly what you offer and where.",
     },
     {
         icon: MapPin,
+        motif: "listing",
         title: "Claim every listing",
         body: "ChatGPT business listings, Apple Business, Google Business Profile and key directories claimed, verified and kept consistent.",
     },
     {
         icon: Link2,
+        motif: "citations",
         title: "Earn the citations",
         body: "Outreach to the directories and publications AI assistants lean on, so independent sources back up your claims.",
     },
@@ -61,15 +65,10 @@ export default function AiSearch() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24 max-w-5xl mx-auto">
                 {steps.map((s) => (
-                    <Card key={s.title} className="glass border-primary/10 hover:border-primary/30 transition-all">
-                        <CardContent className="pt-8">
-                            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 border border-primary/20">
-                                <s.icon className="w-6 h-6 text-secondary" />
-                            </div>
-                            <h2 className="text-xl font-bold mb-3">{s.title}</h2>
-                            <p className="text-muted-foreground">{s.body}</p>
-                        </CardContent>
-                    </Card>
+                    <ArtCard key={s.title} motif={s.motif} uid={`ai-${s.motif}`} icon={s.icon}>
+                        <h2 className="text-xl font-bold mb-3">{s.title}</h2>
+                        <p className="text-muted-foreground">{s.body}</p>
+                    </ArtCard>
                 ))}
             </div>
 

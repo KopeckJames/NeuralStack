@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BrainScroll } from "@/components/brain-scroll";
+import { ArtCard } from "@/components/card-art";
 import {
   ComplianceVisual,
   PaidMediaVisual,
@@ -116,10 +117,10 @@ export default function Home() {
         </p>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
           {proof.map((p) => (
-            <div key={p.label} className="glass rounded-2xl border border-white/10 p-6 text-center">
-              <div className="text-4xl font-bold text-secondary mb-2">{p.stat}</div>
+            <ArtCard key={p.label} bodyClassName="items-center text-center">
+              <div className="text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">{p.stat}</div>
               <p className="text-sm text-muted-foreground">{p.label}</p>
-            </div>
+            </ArtCard>
           ))}
         </div>
       </section>
@@ -199,11 +200,10 @@ export default function Home() {
                   body: "Sites, dashboards, apps and integrations are engineered by us, not outsourced and not templated.",
                 },
               ].map((item) => (
-                <div key={item.title} className="glass rounded-2xl p-6 border border-white/10">
-                  <CheckCircle2 className="w-6 h-6 text-secondary mb-3" />
+                <ArtCard key={item.title} icon={CheckCircle2}>
                   <h3 className="font-bold mb-2">{item.title}</h3>
                   <p className="text-sm text-muted-foreground">{item.body}</p>
-                </div>
+                </ArtCard>
               ))}
             </div>
           </div>

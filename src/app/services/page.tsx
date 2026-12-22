@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArtCard, type Motif } from "@/components/card-art";
 import {
     CheckCircle2,
     ChevronRight,
@@ -125,6 +125,15 @@ const services = [
     },
 ];
 
+const serviceMotifs: Record<string, Motif> = {
+    legitscript: "compliance",
+    "paid-media": "paid-media",
+    "ai-search": "ai-search",
+    dashboards: "dashboard",
+    websites: "website",
+    apps: "apps",
+};
+
 const supporting = [
     { title: "Google Business Profile & Apple Business", icon: MapPin },
     { title: "Local SEO & Reviews", icon: Search },
@@ -170,43 +179,33 @@ export default function Services() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
                 {services.map((service) => (
-                    <Card
+                    <ArtCard
                         key={service.title}
                         id={service.id}
-                        className={`scroll-mt-24 glass transition-all flex flex-col ${service.featured
-                            ? "border-secondary/40 ring-1 ring-secondary/30"
-                            : "border-primary/10 hover:border-primary/30"
-                            }`}
+                        motif={serviceMotifs[service.id]}
+                        icon={service.icon}
+                        className="scroll-mt-24"
                     >
-                        <CardHeader>
-                            <div className="flex items-center justify-between mb-6">
-                                <div className="p-3 bg-primary/10 w-fit rounded-xl">
-                                    <service.icon className={`w-8 h-8 ${service.color}`} />
-                                </div>
-                                {service.featured && (
-                                    <Badge className="bg-secondary text-white">Specialty</Badge>
-                                )}
-                            </div>
-                            <CardTitle className="text-2xl font-bold mb-3">{service.title}</CardTitle>
-                            <p className="text-muted-foreground">{service.description}</p>
-                        </CardHeader>
-                        <CardContent className="flex-grow flex flex-col">
-                            <ul className="space-y-3">
-                                {service.features.map((feature) => (
-                                    <li key={feature} className="flex items-start gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                                        <span className="text-sm">{feature}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                            {service.href && (
-                                <Link href={service.href} className="mt-6 text-primary font-bold inline-flex items-center group">
-                                    Learn more{" "}
-                                    <ChevronRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                                </Link>
-                            )}
-                        </CardContent>
-                    </Card>
+                        {service.featured && (
+                            <Badge className="absolute top-3 right-6 bg-secondary text-white">Specialty</Badge>
+                        )}
+                        <h2 className="text-2xl font-bold mb-3">{service.title}</h2>
+                        <p className="text-muted-foreground mb-6">{service.description}</p>
+                        <ul className="space-y-3 flex-grow">
+                            {service.features.map((feature) => (
+                                <li key={feature} className="flex items-start gap-3">
+                                    <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                                    <span className="text-sm">{feature}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        {service.href && (
+                            <Link href={service.href} className="mt-6 text-secondary font-bold inline-flex items-center group">
+                                Learn more{" "}
+                                <ChevronRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            </Link>
+                        )}
+                    </ArtCard>
                 ))}
             </div>
 
