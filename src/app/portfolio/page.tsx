@@ -42,15 +42,6 @@ const clients = [
             "A full LegitScript readiness audit across the website and apps, a ranked gap report, ready-to-paste privacy and policy language, and support through the reviewer's questions.",
     },
     {
-        name: "Luxury Water Treatment Company",
-        category: "Premium Home Services",
-        image: "/velvet_screenshot.png",
-        gradient: "from-accent/30 to-primary/20",
-        tags: ["Website", "Custom CRM", "Sales Tools", "SEO"],
-        summary:
-            "A full digital stack: marketing website, a custom CRM and sales tools, an analytics integration, and a keyword tracking program.",
-    },
-    {
         name: "Medical Practice Websites",
         category: "Web Builds & Care Plans",
         image: null,
